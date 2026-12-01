@@ -28,9 +28,9 @@ const process = [
   { number: "03", title: "Impact", icon: Sparkles },
 ];
 const CompanyVideo2 =
-  "https://res.cloudinary.com/dtuwcxxxu/video/upload/v1795241015/fiza1.mp4";
+  "https://res.cloudinary.com/dtuwcxxxu/video/upload/v1795241026/fiza2.mp4";
 const CompanyVideo =
-  "https://res.cloudinary.com/dtuwcxxxu/video/upload/v1795243516/saloni5_1.mp4";
+  "https://res.cloudinary.com/dtuwcxxxu/video/upload/v1795241041/saloni2.mp4";
 
 const avatars = ["A", "R", "S", "M", "K", "P", "D", "N"];
 const avatarShades = [
