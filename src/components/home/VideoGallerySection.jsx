@@ -16,14 +16,12 @@ const categories = [
   "Product Video",
 ];
 
-
 const optimizeVideo = (url, width = 540) =>
   url && url.includes("/upload/")
     ? url
         .replace("/upload/", `/upload/f_auto,q_auto,w_${width}/`)
         .replace(/\.(mov|mp4|webm)$/i, ".mp4")
     : url;
-
 
 const getPoster = (url) =>
   url && url.includes("/upload/")
@@ -56,7 +54,6 @@ const VideoGallerySection = () => {
 
   const canLoop = displayVideos.length >= 6;
 
-  
   const closePlayer = () => {
     if (playerRef.current) {
       playerRef.current.pause();
@@ -65,7 +62,6 @@ const VideoGallerySection = () => {
     setSelectedVideo(null);
   };
 
-  
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {
@@ -80,7 +76,6 @@ const VideoGallerySection = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedVideo]);
 
-  
   useEffect(() => {
     const swiper = swiperRef.current;
 
@@ -99,21 +94,17 @@ const VideoGallerySection = () => {
         id="videos"
         className="relative overflow-hidden bg-gradient-to-b from-white via-blue-50/50 to-white py-20 text-slate-950 transition-colors duration-500 lg:py-28"
       >
-        
         <div className="pointer-events-none absolute left-1/2 top-1/3 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-300/20 blur-3xl" />
 
         <div className="relative mx-auto w-full px-5 sm:px-8 lg:px-12">
-          
           <div className="mb-12 flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <div>
-              
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-1.5 text-xs font-bold tracking-widest text-blue-700 shadow-sm">
                 <Sparkles size={14} className="text-blue-600" />
 
                 <span>SELECTED WORKS // 2026 SHOWREEL</span>
               </div>
 
-              
               <h2 className="font-['Outfit'] text-[36px] font-black uppercase leading-[0.95] text-slate-950 sm:text-5xl lg:text-6xl">
                 Built For Feeds.
                 <span className="my-1 sm:block font-serif sm: font-bold normal-case tracking-normal text-blue-600">
@@ -122,7 +113,6 @@ const VideoGallerySection = () => {
               </h2>
             </div>
 
-            
             <div className="flex flex-wrap items-center gap-2">
               {categories.map((cat) => (
                 <button
@@ -144,7 +134,6 @@ const VideoGallerySection = () => {
             </div>
           </div>
 
-          
           <div className="relative mx-auto w-full">
             <Swiper
               key={activeCategory}
@@ -192,9 +181,7 @@ const VideoGallerySection = () => {
                           : "scale-95 border-white opacity-85 shadow-md hover:opacity-100"
                       }`}
                     >
-                      
                       <div className="relative aspect-[9/16] w-full overflow-hidden">
-                        
                         <img
                           src={item.thumbnail || getPoster(item.video)}
                           alt={item.title}
@@ -211,10 +198,8 @@ const VideoGallerySection = () => {
                           />
                         )}
 
-                        
                         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-slate-950/40" />
 
-                        
                         <div className="absolute left-3.5 right-3.5 top-3.5 flex items-center justify-between">
                           <span className="rounded-full border border-white/20 bg-black/60 px-2.5 py-1 text-[10px] font-bold text-white">
                             {item.resolution}
@@ -226,7 +211,6 @@ const VideoGallerySection = () => {
                           </span>
                         </div>
 
-                        
                         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
                           <div
                             className={`flex h-14 w-14 items-center justify-center rounded-full border border-white/60 bg-black/30 text-white transition-all duration-300 ${
@@ -243,7 +227,6 @@ const VideoGallerySection = () => {
                           </div>
                         </div>
 
-                        
                         <div className="absolute bottom-4 left-4 right-4 text-white">
                           <p className="text-[10px] font-bold uppercase tracking-widest text-sky-300">
                             {item.category}
@@ -253,7 +236,6 @@ const VideoGallerySection = () => {
                             {item.title}
                           </h3>
 
-                          
                           <div className="mt-2.5 flex flex-wrap gap-1.5">
                             {item.tags.slice(0, 2).map((tag) => (
                               <span
@@ -272,7 +254,6 @@ const VideoGallerySection = () => {
               ))}
             </Swiper>
 
-            
             {filteredVideos.length === 0 && (
               <div className="py-16 text-center text-sm font-medium text-slate-500">
                 No videos found in this category.
@@ -280,7 +261,6 @@ const VideoGallerySection = () => {
             )}
           </div>
 
-          
           <div className="mt-8 flex items-center justify-center gap-4">
             <button
               type="button"
@@ -308,7 +288,6 @@ const VideoGallerySection = () => {
         </div>
       </section>
 
-      
       <AnimatePresence>
         {selectedVideo && (
           <motion.div
