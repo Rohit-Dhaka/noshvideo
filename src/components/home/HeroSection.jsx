@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
@@ -223,26 +222,25 @@ const HeroSection = () => {
   useEffect(() => {
     const currentWord = words[wordIndex];
 
-    const timer = setTimeout(() => {
-      if (!deleting) {
-        if (displayText.length < currentWord.length) {
-          setDisplayText(
-            currentWord.slice(0, displayText.length + 1)
-          );
+    const timer = setTimeout(
+      () => {
+        if (!deleting) {
+          if (displayText.length < currentWord.length) {
+            setDisplayText(currentWord.slice(0, displayText.length + 1));
+          } else {
+            setDeleting(true);
+          }
         } else {
-          setDeleting(true);
+          if (displayText.length > 0) {
+            setDisplayText(currentWord.slice(0, displayText.length - 1));
+          } else {
+            setDeleting(false);
+            setWordIndex((prev) => (prev + 1) % words.length);
+          }
         }
-      } else {
-        if (displayText.length > 0) {
-          setDisplayText(
-            currentWord.slice(0, displayText.length - 1)
-          );
-        } else {
-          setDeleting(false);
-          setWordIndex((prev) => (prev + 1) % words.length);
-        }
-      }
-    }, deleting ? 65 : displayText === currentWord ? 1400 : 110);
+      },
+      deleting ? 65 : displayText === currentWord ? 1400 : 110,
+    );
 
     return () => clearTimeout(timer);
   }, [displayText, deleting, wordIndex]);
@@ -295,8 +293,8 @@ const HeroSection = () => {
             index === 0
               ? "animate-[floatOne_4s_ease-in-out_infinite]"
               : index === 1
-              ? "animate-[floatTwo_5s_ease-in-out_infinite]"
-              : "animate-[floatThree_4.5s_ease-in-out_infinite]"
+                ? "animate-[floatTwo_5s_ease-in-out_infinite]"
+                : "animate-[floatThree_4.5s_ease-in-out_infinite]"
           }`}
           style={{
             animationDelay: `${index * 0.4}s`,
@@ -307,8 +305,8 @@ const HeroSection = () => {
               index === 0
                 ? "animate-[tagEnter_0.8s_ease-out_both]"
                 : index === 1
-                ? "animate-[tagPop_0.9s_cubic-bezier(0.16,1,0.3,1)_both]"
-                : "animate-[tagSlide_0.9s_ease-out_both]"
+                  ? "animate-[tagPop_0.9s_cubic-bezier(0.16,1,0.3,1)_both]"
+                  : "animate-[tagSlide_0.9s_ease-out_both]"
             }`}
             style={{
               animationDelay: `${index * 0.3}s`,
@@ -321,8 +319,8 @@ const HeroSection = () => {
                 index === 0
                   ? "animate-[cursorMove_2s_ease-in-out_infinite]"
                   : index === 1
-                  ? "animate-[cursorTilt_2.5s_ease-in-out_infinite]"
-                  : "animate-[cursorBounce_1.8s_ease-in-out_infinite]"
+                    ? "animate-[cursorTilt_2.5s_ease-in-out_infinite]"
+                    : "animate-[cursorBounce_1.8s_ease-in-out_infinite]"
               }`}
             />
 
@@ -340,8 +338,8 @@ const HeroSection = () => {
               index === 0
                 ? "animate-[arrowMove_2.5s_ease-in-out_infinite]"
                 : index === 1
-                ? "animate-[arrowRotate_3s_ease-in-out_infinite]"
-                : "animate-[arrowBounce_2s_ease-in-out_infinite]"
+                  ? "animate-[arrowRotate_3s_ease-in-out_infinite]"
+                  : "animate-[arrowBounce_2s_ease-in-out_infinite]"
             }`}
           >
             <CurvedArrow flip={tag.arrow === "left"} />
@@ -516,21 +514,20 @@ const HeroSection = () => {
             </article>
           );
         })}
-
         {/* Slider Controls */}
-        <div className="absolute bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-3 rounded-full border border-white/15 bg-black/60 px-3 py-2 shadow-lg backdrop-blur-md">
+        <div className="absolute bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/15 bg-black/60 px-1.5 py-1 backdrop-blur-md">
           {/* Previous */}
           <button
             type="button"
             onClick={goPrev}
             aria-label="Previous card"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 text-white transition hover:bg-white hover:text-black"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/25 text-white transition hover:bg-white hover:text-black"
           >
-            <ArrowLeft size={16} />
+            <ArrowLeft size={13} />
           </button>
 
           {/* Indicators */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-0">
             {cards.map((card, i) => {
               const isCurrent = i === active;
 
@@ -541,13 +538,11 @@ const HeroSection = () => {
                   onClick={() => setActive(i)}
                   aria-label={`Go to ${card.title}`}
                   aria-current={isCurrent ? "true" : undefined}
-                  className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
+                  className="relative flex h-6 w-5 shrink-0 items-center justify-center rounded-full"
                 >
                   <span
-                    className={`relative block h-[6px] overflow-hidden rounded-full transition-all duration-500 ${
-                      isCurrent
-                        ? "w-8 bg-white/20"
-                        : "w-1.5 bg-white/25"
+                    className={`relative block h-1 overflow-hidden rounded-full transition-all duration-500 ${
+                      isCurrent ? "w-4 bg-white/20" : "w-1 bg-white/25"
                     }`}
                   >
                     {isCurrent && (
@@ -570,9 +565,9 @@ const HeroSection = () => {
             type="button"
             onClick={goNext}
             aria-label="Next card"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 text-white transition hover:bg-white hover:text-black"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white transition hover:bg-white hover:text-black"
           >
-            <ArrowRight size={16} />
+            <ArrowRight size={13} />
           </button>
         </div>
       </div>
@@ -584,7 +579,6 @@ const HeroSection = () => {
 };
 
 export default HeroSection;
-
 
 // import { useEffect, useRef, useState } from "react";
 // import {

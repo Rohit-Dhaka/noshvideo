@@ -1,7 +1,6 @@
 import { useRef, useState, useEffect } from "react";
 import { motion } from "motion/react";
-import {
-  ArrowUpRight,
+import {  
   CheckCircle2,
   Play,
   Pause,
@@ -14,7 +13,7 @@ import {
   Star,
 } from "lucide-react";
 
-import { Link } from "react-router-dom";
+
 
 const highlights = [
   "Creative storytelling with purpose",
